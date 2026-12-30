@@ -31,9 +31,77 @@ false No cycle in the graph.
 - **Expected Time Complexity:** O(V + E)
 - **Expected Auxiliary Space Complexity:** O(V)
 
-### Accepted Solutions (1)
+### Accepted Solutions (2)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-30 10:24:41
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public boolean isCycle(ArrayList<ArrayList<Integer>> adj) {
+        // Code here
+        int n=adj.size();
+        boolean visited[]=new boolean[n];
+        for(int i=0;i<n;i++){
+            if(!visited[i]){
+                if(cycleBFS(adj,i,visited)){
+                    return true;
+                }
+            }
+        }
+        return false;
+        
+    }
+    public boolean cycleBFS(ArrayList<ArrayList<Integer>> adj,int node,boolean visited[]){
+        Queue<ArrayList<Integer>> q=new LinkedList<>();
+        ArrayList<Integer> li=new ArrayList<>();
+        li.add(node);
+        li.add(-1);
+        q.add(li);
+        visited[node]=true;
+        while(!q.isEmpty()){
+            ArrayList<Integer> arr=q.poll();
+            int curr=arr.get(0);
+            int parent=arr.get(1);
+            for(int x:adj.get(curr)){
+                if(x==parent){
+                    continue;
+                }
+                if(visited[x]){
+                    return true;
+                }
+                visited[x]=true;
+                ArrayList<Integer> list=new ArrayList<>();
+                list.add(x);
+                list.add(curr);
+                q.add(list);
+            }
+        }
+        return false;
+    }
+    public boolean dfs(ArrayList<ArrayList<Integer>>adj,boolean visited[],int start,int parent){
+        visited[start]=true;
+        for(int x:adj.get(start)){
+            if(x==parent){
+                continue;
+            }
+            if(visited[x]){
+                return true;
+            }
+            
+            if(dfs(adj,visited,x,start)){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+```
+
+#### Solution 2 (Java)
 
 - **Submitted:** 2026-12-28 16:17:42
 - **Status:** Correct
@@ -74,4 +142,4 @@ class Solution {
 }
 ```
 
-*Generated on: 12/28/2026, 4:25:46 PM*
+*Generated on: 12/30/2026, 10:26:05 AM*
