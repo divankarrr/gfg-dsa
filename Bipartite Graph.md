@@ -21,9 +21,55 @@ true
 - **Expected Time Complexity:** O(V + E)
 - **Expected Auxiliary Space Complexity:** O(V)
 
-### Accepted Solutions (1)
+### Accepted Solutions (2)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-31 15:19:23
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public boolean isBipartite(ArrayList<ArrayList<Integer>> adj) {
+        
+        // code here
+        int n=adj.size();
+        int colour[]=new int[n];
+        Arrays.fill(colour,-1);
+        for(int i=0;i<n;i++){
+            if(colour[i]==-1){
+                if(!solveBFS(adj,colour,i,0)){
+                    return false;
+                }
+            }
+        }
+        return true;
+        
+    }
+    public boolean solveBFS(ArrayList<ArrayList<Integer>> adj,int colour[],int start,int currColour){
+        Queue<Integer> q=new LinkedList<>();
+        q.add(start);
+        colour[start]=currColour;
+        while(!q.isEmpty()){
+            int curr=q.poll();
+            int nextColour=1-colour[curr];
+            for(int x:adj.get(curr)){
+                if(colour[x]==colour[curr]){
+                    return false;
+                }else if(colour[x]==-1){
+                    q.add(x);
+                    colour[x]=nextColour;
+                }
+            }
+        }
+        return true;
+        
+    }
+}
+```
+
+#### Solution 2 (Java)
 
 - **Submitted:** 2026-12-31 14:55:34
 - **Status:** Correct
@@ -67,4 +113,4 @@ class Solution {
 }
 ```
 
-*Generated on: 12/31/2026, 3:03:55 PM*
+*Generated on: 12/31/2026, 3:21:36 PM*
